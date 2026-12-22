@@ -1,6 +1,6 @@
 'use strict';
 // Заставка: ночь, снег, площадь Свободы, силуэт Госпрома. Рисуется на своём 2D-холсте, пока открыто главное меню. Здесь же настройки.
-const SET={vol:1,mus:1,air:1,hd:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('oleg-set'))||{})}catch(e){}
+const SET={vol:1,mus:1,yt:.5,air:1,hd:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('oleg-set'))||{})}catch(e){}
 const Title=(()=>{let on=0,bg=null,W=0,H=0,D=1,t=0,mast=null,win=[],tw=null,tes=-9,tesN=5;const c=$('title'),g=c.getContext('2d'),fl=[];
  let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
  for(let i=0;i<300;i++){const z=random()**1.6;fl.push([random(),random(),.8+z*2.6,.035+z*.10,random()*6.28,.35+z*.55])}
@@ -35,9 +35,9 @@ const Title=(()=>{let on=0,bg=null,W=0,H=0,D=1,t=0,mast=null,win=[],tw=null,tes=
  return{get on(){return on},show(){on=1;c.hidden=false;draw(0)},hide(){on=0;c.hidden=true},draw}})();
 /* ================= НАСТРОЙКИ ================= */
 const Sets={btn:[],apply(){if(AC&&AC.master)AC.master.gain.value=SET.vol;if(mus)mus.gain.value=rOn?.055*SET.mus:0;YT.vol();if(Radio.el)Radio.el.volume=.55*SET.mus*SET.vol;if(!SET.air&&sir)sirenStop();resize();try{localStorage.setItem('oleg-set',JSON.stringify(SET))}catch(e){}},
- draw(){$('sVol').value=SET.vol*100;$('sMus').value=SET.mus*100;$('sAir').textContent=SET.air?'Включён':'Выключен';$('sAir').setAttribute('aria-pressed',!!SET.air);$('sHd').textContent=SET.hd?'Высокая':'Быстрая';$('sFs').hidden=!document.fullscreenEnabled;$('sFs').textContent=document.fullscreenElement?'Выйти из полного экрана':'Во весь экран';$('sNew').hidden=!(Title.on&&save.day>1)},
+ draw(){$('sVol').value=SET.vol*100;$('sMus').value=SET.mus*100;$('sYt').value=$('ytS').value=Math.round(SET.yt*100);$('ytN').textContent=Math.round(SET.yt*100)+'%';$('sYt').parentElement.hidden=!YT.can;$('sAir').textContent=SET.air?'Включён':'Выключен';$('sAir').setAttribute('aria-pressed',!!SET.air);$('sHd').textContent=SET.hd?'Высокая':'Быстрая';$('sFs').hidden=!document.fullscreenEnabled;$('sFs').textContent=document.fullscreenElement?'Выйти из полного экрана':'Во весь экран';$('sNew').hidden=!(Title.on&&save.day>1)},
  show(v){$('sets').hidden=!v;if(v){this.draw();$('setsX').focus()}}};
-$('sVol').oninput=e=>{SET.vol=e.target.value/100;Sets.apply()};$('sMus').oninput=e=>{SET.mus=e.target.value/100;Sets.apply()};$('sAir').onclick=()=>{SET.air=SET.air?0:1;Sets.apply();Sets.draw()};$('sHd').onclick=()=>{SET.hd=SET.hd?0:1;Sets.apply();Sets.draw()};
+$('sVol').oninput=e=>{SET.vol=e.target.value/100;Sets.apply()};$('sMus').oninput=e=>{SET.mus=e.target.value/100;Sets.apply()};$('sYt').oninput=e=>{SET.yt=e.target.value/100;Sets.apply();Sets.draw()};$('sAir').onclick=()=>{SET.air=SET.air?0:1;Sets.apply();Sets.draw()};$('sHd').onclick=()=>{SET.hd=SET.hd?0:1;Sets.apply();Sets.draw()};
 $('sFs').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>toast('Браузер не разрешил полный экран'))};document.addEventListener('fullscreenchange',()=>Sets.draw());
 $('setsX').onclick=()=>Sets.show(false);$('setB').onclick=()=>Sets.show(true);$('sNew').onclick=()=>{save={day:1,mod:null};store();Sets.show(false);menu()};
 $('bye').querySelector('button').onclick=()=>{$('bye').hidden=true};const bye=()=>{$('bye').hidden=false;$('bye').querySelector('button').focus();try{window.close()}catch(e){}};
