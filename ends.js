@@ -10,7 +10,7 @@ const End=(()=>{let k=null,t=0,last=0,fl=[],sm=[],gl=[],g=null,snd=null,st=0;con
  function fire(){if(!AC||snd)return;const sr=AC.sampleRate,n=sr*3,b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);let q=0;for(let i=0;i<n;i++){q+=((random()*2-1)-q)*.05;d[i]=q*.9}for(let j=0;j<70;j++){const s=floor(random()*(n-900)),a=rnd(.1,.5);for(let i=0;i<800;i++)d[s+i]+=(random()*2-1)*a*Math.exp(-i/120)}const s=AC.createBufferSource(),v=AC.createGain();s.buffer=b;s.loop=true;v.gain.value=0;v.gain.setTargetAtTime(.5,AC.currentTime,.3);s.connect(v);v.connect(AC.destination);s.start();snd={s,v}}
  function hush(f=.4){if(!snd)return;const a=AC.currentTime;snd.v.gain.setTargetAtTime(0,a,f);snd.s.stop(a+f*6);snd=null}
  const E={build,down:0,get on(){return !!k},get kind(){return k},get t(){return t},
-  start(q){if(k)return;k=q;t=last=0;st=0;Cab.drop();G.call=null;G.ck=G.cop=null;G.drone=null;G.air=0;World.dr.visible=World.ring.visible=false;G.den='cruise';buzz(0);sirenStop(.5);keysOff();$('hint').hidden=true;$('snus').hidden=$('exit').hidden=true;$('silence').hidden=true;
+  start(q){if(k)return;k=q;t=last=0;st=0;Cab.drop();Tut.hide();G.call=null;G.ck=G.cop=null;G.drone=null;G.air=0;World.dr.visible=World.ring.visible=false;G.den='cruise';buzz(0);sirenStop(.5);keysOff();$('hint').hidden=true;$('snus').hidden=$('exit').hidden=true;$('silence').hidden=true;
    if(q==='fpv'){G.shake=0;p.on=0;p.gear='N';sfx('die');fire()}else{say(pick(['Всё. Не могу больше.','Хватит с меня.','Больше не могу.']),2.4);$('toast').style.opacity=0}},
   /* вызывается вместо обычного шага */
   step(dt){last=t;t+=dt;if(sayT>0&&(sayT-=dt)<=0)$('say').style.opacity=0;if(tt>0&&(tt-=dt)<=0)$('toast').style.opacity=0;const v0=p.v;

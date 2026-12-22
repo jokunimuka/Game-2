@@ -100,7 +100,7 @@ function buildGame(){
 const NETS=[[-292,-232],[150,190]];const underNet=(z,x)=>abs(x)<RW+2&&NETS.some(n=>z>n[0]&&z<n[1]);
 
 /* ================= ОКНА ================= */
-let modalAt=0;function modal(h,body,acts,extra){$('modal').classList.remove('title');Title.hide();paused=true;modalAt=performance.now();for(const k in keys)keys[k]=false;joy=null;try{document.exitPointerLock&&document.pointerLockElement&&document.exitPointerLock()}catch(e){}if(eg)eg.gain.value=0;buzz(0);Shahed.hush();const c=$('card');c.replaceChildren();const H=document.createElement('h2');H.textContent=h;if(h)c.append(H);for(const t of[].concat(body)){const e=document.createElement('p');e.textContent=t;c.append(e)}if(extra)c.append(...[].concat(extra));
+let modalAt=0;function modal(h,body,acts,extra){Tut.hide();$('modal').classList.remove('title');Title.hide();paused=true;modalAt=performance.now();for(const k in keys)keys[k]=false;joy=null;try{document.exitPointerLock&&document.pointerLockElement&&document.exitPointerLock()}catch(e){}if(eg)eg.gain.value=0;buzz(0);Shahed.hush();const c=$('card');c.replaceChildren();const H=document.createElement('h2');H.textContent=h;if(h)c.append(H);for(const t of[].concat(body)){const e=document.createElement('p');e.textContent=t;c.append(e)}if(extra)c.append(...[].concat(extra));
  const a=document.createElement('div');a.className='act';acts.forEach(([t,f],i)=>{const b=document.createElement('button');b.textContent=t;if(i)b.className='alt';b.onclick=()=>{if(performance.now()-modalAt<350)return;b.blur();$('modal').hidden=true;Title.hide();paused=false;f&&f()};a.append(b)});c.append(a);$('modal').hidden=false}
 let sayT=0;const say=(t,d=2.2)=>{$('say').textContent=t;$('say').style.opacity=1;sayT=d};
 const li=(a,b)=>{const l=document.createElement('li'),s=document.createElement('span'),e=document.createElement('b');s.textContent=a;e.textContent=b;l.append(s,e);return l};
@@ -117,7 +117,7 @@ function begin(free){audio();Walk.off();$('exit').hidden=!AUTO;if(World.guard)fo
  for(const c of cars)if(!c.S.i&&!c.turn&&c.d>0&&abs(c.s-p.s)<45){c.s=-60-rnd(0,120);c.jj=null}
  Shahed.reset();End.off();$('snus').hidden=$('exit').hidden=!AUTO;G={free,kava:null,day:save.day,mod,t:free?1125:DAY_START+(mod.late||0),tasks:free?[]:l.map(k=>({...JOBS[k],k,st:0,dl:JOBS[k].dl+(mod.late&&k==='uni'?25:0)})).sort((a,b)=>a.dl-b.dl),cur:null,hton:10,hp:100,raged:0,sil:mod.late||free?2:0,silT:0,silBad:0,droneT:70,drone:null,alertT:0,cop:null,vT:0,fines:[],caught:0,hits:0,den:'cruise',cool:rnd(...DEN_FIRST),msgT:26,msgN:0,chat:[],nav:null,navT:0,pS:ST[0],hT:0,near:'home',nT:0,wr:0,sp:0,low:99,pz:p.s,pa:p.la,uz:null,hudT:0,stallT:40,tesT:0,shake:0,time:0,call:null,ck:null,ckOK:0,kt:0,bh:0,bhT:0};
  Cab.setLeft(free?20:mod.snus||SNUS_START);
- World.cop.visible=World.dr.visible=World.ring.visible=false;LU.fxC.value.set(0,0,0);$('silence').hidden=true;$('hud').hidden=!!free;pickCur();if(!AUTO)toast('Нажми X, чтобы завести мотор',9);else toast(free?'Катайся сколько влезет':`День ${G.day}. ${G.cur.t}`,3.5);$('limit').hidden=false;if(!window.__noIntro)Intro.start(free)}
+ World.cop.visible=World.dr.visible=World.ring.visible=false;LU.fxC.value.set(0,0,0);$('silence').hidden=true;$('hud').hidden=!!free;pickCur();Tut.start(window.__tut);window.__tut=0;if(!AUTO)toast('Нажми X, чтобы завести мотор',9);else toast(free?'Катайся сколько влезет':`День ${G.day}. ${G.cur.t}`,3.5);$('limit').hidden=false;if(!window.__noIntro)Intro.start(free)}
 const pickCur=()=>{if(G.kava){G.cur=G.kava;drawTasks();return}const o=G.tasks.filter(t=>!t.st);if(!G.cur||G.cur.st)G.cur=o[0]||null;drawTasks()};
 const target=()=>G.cur?PLACES[G.cur.k]:PLACES.home;
 function drawTasks(){const u=$('tasks');u.replaceChildren();for(const t of G.kava?[G.kava,...G.tasks]:G.tasks){const l=li(t.t,t.st===1?'✓':t.st===2?'опоздал':t.miss?'опоздал':fmt(t.dl));l.className=(t.st?'done ':'')+(t===G.cur?'cur ':'')+(t.hot&&!t.miss&&!t.st?'hot ':'')+(t.miss&&!t.st?'late':'');t.el=l.lastChild;if(!t.st)l.onclick=()=>{if(G.kava&&t!==G.kava){toast('Сначала кава, Денчик уже ждёт',2);return}G.cur=t;drawTasks()};u.append(l)}if(!G.tasks.some(t=>!t.st)&&!G.free){const l=li('Домой',fmt(CURFEW));l.className='cur';u.append(l)}}
@@ -168,7 +168,7 @@ const Game={
  sky(){if(!G)return{d:0,off:0};const t=G.t;return{d:.28*clamp((t-440)/110,0,1)*clamp((985-t)/90,0,1),off:!G.free&&t>1080&&t<1200?1:0}},
  power(){return G&&G.hp<30?.8:1},
  wob(){return G?(G.mod.wob||0)*.5:0},
- step(dt){if(!G)return;G.time+=dt;if(!G.free)G.t+=dt*RATE;G.tesT-=dt;G.vT-=dt;G.shake=max(0,G.shake-dt*2);if(G.shake)p.bump=max(p.bump,G.shake);if(sayT>0&&(sayT-=dt)<=0)$('say').style.opacity=0;
+ step(dt){if(!G)return;G.time+=dt;Tut.step(dt);if(!G.free&&!Tut.on)G.t+=dt*RATE;G.tesT-=dt;G.vT-=dt;G.shake=max(0,G.shake-dt*2);if(G.shake)p.bump=max(p.bump,G.shake);if(sayT>0&&(sayT-=dt)<=0)$('say').style.opacity=0;
   const mv=Walk.on?0:abs(p.v),north=sin(p.la)<0,d=north?1:-1;if(G.pS!==p.S){G.pS=p.S;G.pz=p.s;G.pa=p.la;G.uz=null;G.low=99}
   if(!G.free){
   /* минута молчания */if(G.sil===0&&G.t>565)G.sil=2;/* 9:00 застала на лекции */if(G.sil===0&&G.t>=540){G.sil=1;G.silT=9;$('silence').hidden=false;$('toast').style.opacity=0;G.drone=null;G.air=0;G.droneT=max(G.droneT,55);sirenStop();World.dr.visible=World.ring.visible=false;buzz(0)}
