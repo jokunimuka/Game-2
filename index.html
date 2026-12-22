@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Олег, кава? Пушкинская зимой</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#28365c;color:#fff;font:500 18px/1.35 "Sofia Sans Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#0a0f2a8c 100%)}
+.sign{background:#0a4fa8;border-radius:10px;box-shadow:inset 0 0 0 2px #0a4fa8,inset 0 0 0 4px #fff}
+#modal{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:14px;background:#050a2280}
+#card{width:min(470px,100%);max-height:calc(100% - 60px);overflow:auto;padding:20px 24px}
+h2{margin:0 0 8px;font-size:34px;line-height:1.05;font-weight:900}
+.act{display:grid;gap:8px;margin-top:14px}button.alt{background:#fff;color:#0a4fa8}
+#card ul{list-style:none;margin:0 0 12px;padding:0}#card li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff40;padding:3px 0}
+.keys b{color:#ffd21f}
+#left{position:fixed;left:14px;top:14px;width:min(270px,46vw);pointer-events:none}
+#clock{display:inline-block;padding:4px 16px;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+#tasks{list-style:none;margin:8px 0 0;padding:9px 12px;font-size:16px;line-height:1.25;pointer-events:auto;opacity:.94}
+#tasks li{display:flex;justify-content:space-between;gap:10px;padding:2px 4px;border-radius:4px;cursor:pointer}#tasks b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#tasks .done{opacity:.5;text-decoration:line-through;cursor:default}#tasks .cur{background:#ffd21f;color:#14202e}#tasks .late b{color:#ff9d8a}#tasks .cur.late b{color:#b3201a}
+#tasks .hot{background:#d8242a;color:#fff;animation:pul .5s infinite alternate}@keyframes pul{to{transform:scale(1.09)}}
+#stats{position:fixed;left:14px;bottom:14px;width:215px;padding:9px 13px;font-size:16px;pointer-events:none}
+#nav{font-weight:700;color:#ffd21f;margin-bottom:4px}#stats label{display:flex;align-items:center;gap:8px;line-height:1.35}#stats i{flex:1;height:8px;margin-left:auto;background:#ffffff38;border-radius:4px;overflow:hidden;order:2}#stats em{font-style:normal;font-weight:700;order:3;margin-left:auto}#stats i+em{margin-left:0}
+#stats i b,#silence i b{display:block;height:100%;background:#ffd21f;transform-origin:left}#bHt{background:#ff5a4a!important}#bHp{background:#5dff8a!important}
+#say{position:fixed;left:50%;bottom:27%;transform:translateX(-50%);max-width:80vw;text-align:center;font-size:32px;font-weight:900;line-height:1.1;text-shadow:0 2px 0 #14202e,0 0 14px #000;opacity:0;transition:opacity .2s;pointer-events:none}
+#silence{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#050a2299;font-size:24px;text-align:center;pointer-events:none}#silence>b{font-size:40px;line-height:1.05}#silence i{width:min(300px,70vw);height:8px;background:#ffffff38;border-radius:4px;overflow:hidden}
+h1{margin:0 0 6px;font-size:36px;line-height:1.05;font-weight:900}
+p{margin:0 0 12px}
+button{font:inherit;font-weight:700;font-size:20px;width:100%;min-height:50px;border:0;border-radius:8px;background:#ffd21f;color:#14202e;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#snus{position:fixed;right:14px;top:108px;z-index:2;width:auto;padding:0 20px;background:#17603f;color:#fff}
+#air{position:fixed;left:50%;top:92px;transform:translateX(-50%);width:max-content;max-width:60vw;padding:5px 12px;border-radius:9px;background:#b3261e;color:#fff;font-size:17px;font-weight:700;line-height:1.15;text-align:center;pointer-events:none}#air[hidden]{display:none}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);text-align:center;width:max-content;max-width:min(420px,44vw);padding:10px 18px;font-size:21px;font-weight:700;line-height:1.15;opacity:0;transition:opacity .25s;pointer-events:none}
+#limit{position:fixed;right:16px;top:16px;width:78px;height:78px;border-radius:50%;background:#fff;border:10px solid #d8242a;color:#14181f;font-size:38px;font-weight:900;line-height:59px;text-align:center;box-shadow:0 2px 10px #0008;pointer-events:none}#limit.over{animation:pul .4s infinite alternate;background:#ffd9d2;color:#b3201a}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}.lid{position:fixed;left:-10%;width:120%;height:0;background:#000;pointer-events:none}#lidT{top:0;border-radius:0 0 50% 50%}#lidB{bottom:0;border-radius:50% 50% 0 0}#skip{position:fixed;right:18px;bottom:38px;font-size:16px;opacity:.65;pointer-events:none}
+#exit{position:fixed;right:14px;top:166px;width:auto;padding:0 20px;z-index:2;background:#fff;color:#0a4fa8}#hint{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);padding:9px 18px;font-size:22px;font-weight:700;pointer-events:none}
+#map{position:fixed;right:12px;bottom:8px;font-size:13px;color:#fff;opacity:.75;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:700px){#air{top:auto;bottom:178px;max-width:88vw;font-size:15px}#hint{bottom:205px;font-size:18px;white-space:nowrap}#toast{top:auto;bottom:118px;max-width:88vw}#map{display:none}#left{width:200px}#clock{font-size:24px}#tasks{font-size:14px}#tasks li:not(.cur):not(.hot){display:none}#stats{width:170px;font-size:14px;padding:7px 10px}#say{bottom:40%;font-size:26px}#snus{top:auto;bottom:14px}#exit{top:auto;bottom:74px}#limit{width:58px;height:58px;border-width:7px;font-size:28px;line-height:45px;right:10px;top:10px}}@media(prefers-reduced-motion:reduce){.hot{animation:none!important}}
+#dk{display:grid;place-items:center;padding:0 20px;min-height:44px;font-weight:700;border-radius:8px;background:#fff;color:#0a4fa8;text-decoration:none}#side{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#ctl,#setB{width:auto;padding:0 20px;min-height:44px;font-size:17px}
+#yt{opacity:.99;position:fixed;right:14px;bottom:36px;width:220px;height:200px;border:0;border-radius:8px;z-index:2}#yt[hidden]{display:none}#burn{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 62%,#ff8a2a50 0%,#ff5a1448 45%,#c8280a90 100%)}#title{z-index:0}#modal.title{background:radial-gradient(ellipse 340px 60% at 50% 52%,#060b22b0,#060b2200)}#modal.title #side{display:none}#modal.title #card{overflow:visible;background:none;box-shadow:none;width:min(330px,100%);text-align:center;max-height:100%}#modal.title h2{white-space:nowrap;display:flex;justify-content:center;font-size:clamp(50px,min(12vh,17vw),104px);line-height:.95;margin:0 -200px 8px;text-shadow:0 4px 0 #0a1130,0 0 40px #ffb45a80}#modal.title p{font-size:20px;text-shadow:0 1px 3px #000}#modal.title .act{gap:9px;margin-top:18px}#modal.title .act button.alt{background:#0a4fa8;color:#fff;box-shadow:inset 0 0 0 2px #ffffffd0}
+.pan{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:#050a22b0}.pan>div{width:min(440px,100%);max-height:100%;overflow:auto;padding:20px 24px;display:grid;gap:10px;touch-action:pan-y}.pan label{display:grid;grid-template-columns:1fr 1fr;align-items:center;font-size:20px;font-weight:700}.pan input{width:100%;accent-color:#ffd21f;height:44px}.pan button,.pan a{min-height:44px;font-size:18px}#bye{background:#000}@media(max-height:560px){#modal.title .act{grid-template-columns:1fr 1fr;margin-top:8px}#modal.title #card{width:min(460px,100%)}#modal.title .act button:first-child{grid-column:span 2}#modal.title p{margin:0}}#bye>div{text-align:center}
+#keys{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:#050a22b0}#keys>div{width:min(900px,100%);max-height:100%;overflow:auto;padding:20px 24px;touch-action:pan-y}#keysB{display:grid;grid-template-columns:1.25fr 1fr;gap:0 34px;margin-bottom:16px}#keysB section:first-child{grid-row:span 2}#keys h3{margin:10px 0 4px;font-size:21px;color:#ffd21f}#keys dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 14px;margin:0;align-items:baseline}#keys dt{font-weight:900}#keys dd{margin:0}
+@media(max-width:700px){#keysB{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas><div id="vig"></div><div id="burn"></div><canvas id="title" hidden></canvas>
+<div id="air" role="status" hidden>Тревога в игре, не настоящая</div>
+<div id="toast" class="sign" role="status"></div>
+<div id="limit" role="status" hidden></div>
+<div id="map">План улицы: © OpenStreetMap, Overture Maps</div>
+<button id="snus" hidden>Снюс</button><button id="exit" hidden>Выйти</button>
+<div id="hint" class="sign" hidden></div>
+<div id="hud" hidden>
+ <div id="left"><div class="sign" id="clock">7:10</div><ul id="tasks" class="sign"></ul></div>
+ <div id="stats" class="sign"><div id="nav"></div>
+  <label>Хтонь<i><b id="bHt"></b></i></label><label>Снюс<em id="pouch"></em></label><label>Ниссан<i><b id="bHp"></b></i></label></div>
+</div>
+<div id="say" role="status"></div>
+<div id="silence" hidden><b>9:00. Минута молчания</b><span>Остановись</span><i><b id="silBar"></b></i></div>
+<div class="lid" id="lidT"></div><div class="lid" id="lidB"></div><div id="fade"></div><div id="skip" hidden>Любая клавиша: пропустить</div>
+<div id="modal"><div id="card" class="sign"></div><div id="side"><button id="ctl" class="alt">Управление</button><button id="setB" class="alt">Настройки</button></div><input id="file" type="file" accept="audio/*,.mp3,.ogg,.wav,.flac" multiple hidden></div>
+<div id="sets" class="pan" hidden role="dialog" aria-labelledby="setsH"><div class="sign"><h2 id="setsH">Настройки</h2>
+ <label>Громкость<input id="sVol" type="range" min="0" max="100"></label><label>Свои песни<input id="sMus" type="range" min="0" max="100"></label>
+ <label>Звук тревоги<button id="sAir" class="alt"></button></label><label>Графика<button id="sHd" class="alt"></button></label>
+ <button id="sFs" class="alt"></button><button id="songs" class="alt">Добавить свои песни</button><a id="dk" href="https://youtube.com/playlist?list=PLfmqD6-bV6wc" target="_blank" rel="noopener noreferrer">Радио: плейлист на YouTube</a><button id="sNew" class="alt">Начать с первого дня</button><button id="setsX">Готово</button></div></div>
+<div id="bye" class="pan" hidden role="dialog"><div><h2>Олег заглушил мотор</h2><p>Можно закрывать вкладку. Прогресс сохранён.</p><button>Вернуться</button></div></div>
+<div id="keys" hidden role="dialog" aria-labelledby="keysH"><div class="sign"><h2 id="keysH">Управление</h2><div id="keysB"></div><button id="keysX">Понятно</button></div></div>
+<script src="three.min.js"></script>
+<script src="meshes.js"></script>
+<script src="street.js"></script>
+<script src="core.js"></script>
+<script src="terrain.js"></script>
+<script src="landmarks.js"></script>
+<script src="town.js"></script>
+<script src="light.js"></script>
+<script src="cabin3d.js"></script>
+<script src="sound.js"></script>
+<script src="intro.js"></script>
+<script src="balcony.js"></script>
+<script src="drone-snd.js"></script>
+<script src="guard-snd.js"></script>
+<script src="siren-snd.js"></script>
+<script src="game.js"></script>
+<script src="title.js"></script>
+<script src="boom-snd.js"></script>
+<script src="shahed.js"></script>
+<script src="ends.js"></script>
+<script src="ytradio.js"></script>
+<script src="walk.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
