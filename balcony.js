@@ -1,5 +1,5 @@
 'use strict';
-// Конец дня, в котором хтони набралось слишком много: домашний балкон. Экран темнеет у самой земли, но до удара.
+// Конец дня, в котором зрады набралось слишком много: домашний балкон. Экран темнеет у самой земли, но до удара.
 const Balcony=(()=>{let S=null,t=0,cb=null,wind=null,last=0;const FALL=7.7,BLACK=FALL+2.92,END=BLACK+1.5,GY=-44;
  const sm=(t,a,b)=>{const k=clamp((t-a)/(b-a),0,1);return k*k*(3-2*k)};
  function build(){const{V,soft,mkHand}=Cab.kit,cs=new T3.Scene(),M=(c,r=.9)=>soft(c,r,.10,0x8090ff),B=(w,h,d,c,x,y,z)=>box(w,h,d,typeof c==='number'?M(c):c,cs,x,y,z),bm=T=>new T3.MeshBasicMaterial({map:T,fog:true});

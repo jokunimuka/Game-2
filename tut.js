@@ -19,7 +19,7 @@ const Tut=(()=>{let on=false,help=false,bad=0,was=1,shown='';const el=$('tut'),d
   stop(){if(on){on=false;done();toast('Езжай к жёлтому столбу. Все клавиши: H',4)}help=false;bad=-20;el.hidden=true},
   hide(){el.hidden=true},
   step(dt){if(!on&&!help){if(AUTO||window.__auto||Walk.on||G.ck||G.cop||G.sil===1||!stuck(dt))return;help=true;shown=''}
-   if(Walk.on||G.ck||G.cop){el.hidden=true;return}if(on){G.droneT=max(G.droneT,50);G.msgT=max(G.msgT,25);G.cool=max(G.cool,40);G.bh=0}
+   if(Walk.on||G.ck||G.cop||todoA){el.hidden=true;return}if(on){G.droneT=max(G.droneT,50);G.msgT=max(G.msgT,25);G.cool=max(G.cool,40);G.bh=0}
    if(abs(p.v)>1.6){if(on){on=false;done();toast('Поехали! Езжай к жёлтому столбу',4)}help=false;bad=0;el.hidden=true;return}
    el.hidden=false;draw(AUTO?TAP():KEY(),AUTO?1:4)}};
  return T})();

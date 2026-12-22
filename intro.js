@@ -43,5 +43,5 @@ const Intro={on:0,t:0,seat:0,free:0,sk:0,cb:null,
   /* посадка: начинаем с середины движения */const D=1.7,u=clamp((t-(Intro.dir>0&&!Intro.cb?.25:0))/D,0,1),k=u*u*(3-2*u);Intro.seat=Intro.dir>0?1-clamp(k*1.25,0,1):k;const open=Intro.dir>0?1-clamp((u-.55)/.25,0,1)**2:clamp(u/.3,0,1);Cab.door(1.05*open);$('fade').style.opacity=Intro.cb?0:clamp(1-t/.6,0,1);
   if(Intro.dir>0&&!Intro.sl&&u>=.8){Intro.sl=1;slam();p.bump=1;p.rv-=.5}if(Intro.dir<0&&u>.96&&!Intro.sl){Intro.sl=1;slam()}
   p.rv+=(-p.roll*45-p.rv*6)*dt;p.roll+=p.rv*dt;p.bump=max(0,p.bump-dt*2);render(dt);
-  if(u>=1&&t>D+.3){Intro.on=0;Intro.seat=0;Cab.door(0);$('fade').style.opacity=0;const c=Intro.cb;Intro.cb=null;if(c)c();else{if(!Radio.el)YT.play();$('hud').hidden=!!G.free;$('limit').hidden=false;if(p.on)sfx('start');toast(!AUTO&&!p.on?'Нажми X, чтобы завести мотор':G.free?'Катайся сколько влезет':`День ${G.day}. ${G.cur.t}`,p.on?3.5:9)}}}};
+  if(u>=1&&t>D+.3){Intro.on=0;Intro.seat=0;Cab.door(0);$('fade').style.opacity=0;const c=Intro.cb;Intro.cb=null;if(c)c();else{if(!Radio.el)YT.play();$('hud').hidden=!!G.free;$('limit').hidden=false;if(p.on)sfx('start');hud();todoIntro();toast(!AUTO&&!p.on?'Нажми X, чтобы завести мотор':G.free?'Катайся сколько влезет':`День ${G.day}. ${G.cur.t}`,p.on?3.5:9)}}}};
 const slam=()=>{boom(.30);tone(85,.16,'triangle',.22,42);tone(1900,.03,'square',.015)};

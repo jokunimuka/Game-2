@@ -1,5 +1,5 @@
 'use strict';
-// Шахед: быстро, как ракета, пикирует с неба в дом слева или справа по ходу. Когда лететь, решает drone() в game.js: всегда под тревогу. Машину не трогает: взрыв, тряска, пожар на фасаде, и от близкого взрыва растёт хтонь.
+// Шахед: быстро, как ракета, пикирует с неба в дом слева или справа по ходу. Когда лететь, решает drone() в game.js: всегда под тревогу. Машину не трогает: взрыв, тряска, пожар на фасаде, и от близкого взрыва растёт зрада.
 const Shahed=(()=>{const FLY=1.5,BURN=100;let o=null,m=null,gl=null,bufB=null,eng=null,boomT=-1,boomG=0;const fires=[],TR=[];
  /* огонь лежит на стене, видимой почти вдоль: по глубине подвигаем его на 9 м к глазу, чтобы стена не срезала половину */
  const front=(mt,sh=9)=>{mt.onBeforeCompile=s=>{const a='gl_Position = projectionMatrix * mvPosition;';if(!s.vertexShader.includes(a))throw new Error('sprite depth');s.vertexShader=s.vertexShader.replace(a,a+'{float L=length(mvPosition.xyz);vec4 q=projectionMatrix*vec4(mvPosition.xyz*max(.4,1.-'+sh.toFixed(1)+'/L),1.);gl_Position.z=q.z/q.w*gl_Position.w;}')};mt.customProgramCacheKey=()=>'front'+sh;mt.needsUpdate=true;return mt};

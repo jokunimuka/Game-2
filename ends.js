@@ -1,5 +1,5 @@
 'use strict';
-// Два конца дня посреди езды: 'fpv' (дрон попал: тряска, машина горит и встаёт, глаза закрываются) и 'hton' (хтонь 100%: машина прижимается к обочине, вздох, взгляд вниз, темнота, балкон).
+// Два конца дня посреди езды: 'fpv' (дрон попал: тряска, машина горит и встаёт, глаза закрываются) и 'hton' (зрада 100%: машина прижимается к обочине, вздох, взгляд вниз, темнота, балкон).
 // Пока End.on, шаг игры вместо управления делает End.step (см. step в main.js).
 const End=(()=>{let k=null,t=0,last=0,fl=[],sm=[],gl=[],g=null,snd=null,st=0;const ev=(a,f)=>{if(last<a&&t>=a)f()},ez=(a,b)=>{const q=clamp((t-a)/(b-a),0,1);return q*q*(3-2*q)};
  function build(){g=new T3.Group();const S=(c,m,add)=>{const q=new T3.Sprite(new T3.SpriteMaterial({map:glowT,color:COL(c).multiplyScalar(m),transparent:true,opacity:0,depthWrite:false,blending:add?T3.AdditiveBlending:T3.NormalBlending}));airy(q.material,add?.1:.2,add);g.add(q);return q};
@@ -26,7 +26,7 @@ const End=(()=>{let k=null,t=0,last=0,fl=[],sm=[],gl=[],g=null,snd=null,st=0;con
    traffic(dt);walk(dt);for(const c of cars){const[F,Q]=rel(c,p.x,p.z);if(F>0&&F<8&&Q<1.7){c.v=0;c.stop=.5}}World.gps.visible=World.beam.visible=World.label.visible=false;if(eng){eng.frequency.value=22+p.rpm*13;eg.gain.value=p.rpm>.1?.03:0;music()}
    fx(dt);Shahed.tick(dt);if(k==='fpv')burn(dt)},
   finish(){const q=k,f=G.free;E.off();if(q==='fpv'){$('fade').style.opacity=1;Radio.stop();YT.hide();if(mus)mus.gain.value=0;rOn=false;modal('Дрон попал в Ниссан',f?'Олег закрыл глаза.':'Олег закрыл глаза. Этот день можно прожить ещё раз.',[['Начать заново',()=>begin(f)],['Выйти в меню',menu]]);$('fade').style.opacity=1}
-   else{const r=dayList();$('fade').style.opacity=1;paused=true;Balcony.start(()=>modal(`День ${G.day}: хтонь победила`,'Хтонь дошла до ста процентов.',[['Прожить день заново',()=>begin()],['В начало',menu]],[r]))}},
+   else{const r=dayList();$('fade').style.opacity=1;paused=true;Balcony.start(()=>modal(`День ${G.day}: зрада победила`,'Настроение кончилось. Олегу нужен был выходной и одна кава.',[['Прожить день заново',()=>begin()],['В начало',menu]],[r]))}},
   /* сбросить всё, что осталось на экране */
   off(){k=null;t=last=st=0;E.down=0;hush(.2);if(g)g.visible=false;$('burn').style.opacity=0;Intro.lids(0);$('fade').style.opacity=0;LU.fxC.value.set(0,0,0)},
   /* голова: сильный удар, потом затухающая дрожь */
